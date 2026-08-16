@@ -1,0 +1,62 @@
+{% extends 'agriculture/base.html' %}
+
+{% block title %}
+Delete - Smart Agriculture
+{% endblock %}
+
+
+{% block content %}
+
+<h1>
+    {{ title }}
+</h1>
+
+
+<div class="confirm-box">
+
+    <h2>
+        Are you sure?
+    </h2>
+
+    <p>
+        You are about to permanently delete:
+    </p>
+
+    <p>
+        <strong>
+            {{ object }}
+        </strong>
+    </p>
+
+    <p>
+        This action cannot be undone.
+    </p>
+
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <div class="actions">
+
+            <button
+                type="submit"
+                class="button button-danger"
+            >
+                Yes, Delete
+            </button>
+
+            <a
+                href="{% url back_url %}"
+                class="button button-secondary"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

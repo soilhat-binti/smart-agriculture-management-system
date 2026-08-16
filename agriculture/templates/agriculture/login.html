@@ -1,0 +1,71 @@
+{% extends 'agriculture/base.html' %}
+
+{% block title %}
+Login - Smart Agriculture
+{% endblock %}
+
+
+{% block content %}
+
+<div class="login-container">
+
+    <div class="login-box">
+
+        <h1>
+            🌱 Smart Agriculture
+        </h1>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+
+            <div class="form-group">
+
+                <label>
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    name="username"
+                    class="form-control"
+                    placeholder="Enter username"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Enter password"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="button"
+                style="width:100%;"
+            >
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

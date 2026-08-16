@@ -1,0 +1,478 @@
+{% extends 'agriculture/base.html' %}
+
+{% block title %}
+{{ title }} - Smart Agriculture
+{% endblock %}
+
+
+{% block content %}
+
+<div style="
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+">
+
+    <h1>
+        {{ title }}
+    </h1>
+
+    <a
+        href="{% url add_url %}"
+        class="button"
+    >
+        + Add {{ title }}
+    </a>
+
+</div>
+
+
+<div class="search-box">
+
+    <form method="get">
+
+        <input
+            type="text"
+            name="search"
+            value="{{ search }}"
+            placeholder="Search {{ title }}..."
+        >
+
+        <button
+            type="submit"
+            class="button"
+        >
+            Search
+        </button>
+
+        <a
+            href="{% url request.resolver_match.url_name %}"
+            class="button button-secondary"
+        >
+            Clear
+        </a>
+
+    </form>
+
+</div>
+
+
+<div class="table-container">
+
+    {% if items %}
+
+    <table>
+
+        <thead>
+
+            {% if type == 'farmer' %}
+
+            <tr>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Gender</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+
+            {% elif type == 'farm' %}
+
+            <tr>
+                <th>Farm Name</th>
+                <th>Farmer</th>
+                <th>Location</th>
+                <th>Size</th>
+                <th>Soil Type</th>
+                <th>Actions</th>
+            </tr>
+
+            {% elif type == 'crop' %}
+
+            <tr>
+                <th>Crop</th>
+                <th>Farm</th>
+                <th>Variety</th>
+                <th>Planting Date</th>
+                <th>Expected Harvest</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+
+            {% elif type == 'livestock' %}
+
+            <tr>
+                <th>Animal</th>
+                <th>Breed</th>
+                <th>Farm</th>
+                <th>Quantity</th>
+                <th>Date Added</th>
+                <th>Actions</th>
+            </tr>
+
+            {% elif type == 'input' %}
+
+            <tr>
+                <th>Input</th>
+                <th>Type</th>
+                <th>Farm</th>
+                <th>Quantity</th>
+                <th>Unit</th>
+                <th>Cost</th>
+                <th>Date Used</th>
+                <th>Actions</th>
+            </tr>
+
+            {% elif type == 'harvest' %}
+
+            <tr>
+                <th>Crop</th>
+                <th>Farm</th>
+                <th>Date</th>
+                <th>Quantity</th>
+                <th>Unit</th>
+                <th>Quality</th>
+                <th>Selling Price</th>
+                <th>Actions</th>
+            </tr>
+
+            {% endif %}
+
+        </thead>
+
+
+        <tbody>
+
+        {% for item in items %}
+
+            {% if type == 'farmer' %}
+
+            <tr>
+
+                <td>
+                    {{ item.full_name }}
+                </td>
+
+                <td>
+                    {{ item.email }}
+                </td>
+
+                <td>
+                    {{ item.phone }}
+                </td>
+
+                <td>
+                    {{ item.gender }}
+                </td>
+
+                <td>
+                    {{ item.address }}
+                </td>
+
+                <td>
+                    <div class="actions">
+
+                        <a
+                            href="{% url edit_url item.pk %}"
+                            class="button button-warning"
+                        >
+                            Edit
+                        </a>
+
+                        <a
+                            href="{% url delete_url item.pk %}"
+                            class="button button-danger"
+                        >
+                            Delete
+                        </a>
+
+                    </div>
+                </td>
+
+            </tr>
+
+
+            {% elif type == 'farm' %}
+
+            <tr>
+
+                <td>
+                    {{ item.farm_name }}
+                </td>
+
+                <td>
+                    {{ item.farmer.full_name }}
+                </td>
+
+                <td>
+                    {{ item.location }}
+                </td>
+
+                <td>
+                    {{ item.size }}
+                </td>
+
+                <td>
+                    {{ item.soil_type }}
+                </td>
+
+                <td>
+                    <div class="actions">
+
+                        <a
+                            href="{% url edit_url item.pk %}"
+                            class="button button-warning"
+                        >
+                            Edit
+                        </a>
+
+                        <a
+                            href="{% url delete_url item.pk %}"
+                            class="button button-danger"
+                        >
+                            Delete
+                        </a>
+
+                    </div>
+                </td>
+
+            </tr>
+
+
+            {% elif type == 'crop' %}
+
+            <tr>
+
+                <td>
+                    {{ item.crop_name }}
+                </td>
+
+                <td>
+                    {{ item.farm.farm_name }}
+                </td>
+
+                <td>
+                    {{ item.variety }}
+                </td>
+
+                <td>
+                    {{ item.planting_date }}
+                </td>
+
+                <td>
+                    {{ item.expected_harvest_date }}
+                </td>
+
+                <td>
+                    {{ item.status }}
+                </td>
+
+                <td>
+
+                    <div class="actions">
+
+                        <a
+                            href="{% url edit_url item.pk %}"
+                            class="button button-warning"
+                        >
+                            Edit
+                        </a>
+
+                        <a
+                            href="{% url delete_url item.pk %}"
+                            class="button button-danger"
+                        >
+                            Delete
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+
+            {% elif type == 'livestock' %}
+
+            <tr>
+
+                <td>
+                    {{ item.animal_type }}
+                </td>
+
+                <td>
+                    {{ item.breed }}
+                </td>
+
+                <td>
+                    {{ item.farm.farm_name }}
+                </td>
+
+                <td>
+                    {{ item.quantity }}
+                </td>
+
+                <td>
+                    {{ item.date_added }}
+                </td>
+
+                <td>
+
+                    <div class="actions">
+
+                        <a
+                            href="{% url edit_url item.pk %}"
+                            class="button button-warning"
+                        >
+                            Edit
+                        </a>
+
+                        <a
+                            href="{% url delete_url item.pk %}"
+                            class="button button-danger"
+                        >
+                            Delete
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+
+            {% elif type == 'input' %}
+
+            <tr>
+
+                <td>
+                    {{ item.input_name }}
+                </td>
+
+                <td>
+                    {{ item.input_type }}
+                </td>
+
+                <td>
+                    {{ item.farm.farm_name }}
+                </td>
+
+                <td>
+                    {{ item.quantity }}
+                </td>
+
+                <td>
+                    {{ item.unit }}
+                </td>
+
+                <td>
+                    {{ item.cost }}
+                </td>
+
+                <td>
+                    {{ item.date_used }}
+                </td>
+
+                <td>
+
+                    <div class="actions">
+
+                        <a
+                            href="{% url edit_url item.pk %}"
+                            class="button button-warning"
+                        >
+                            Edit
+                        </a>
+
+                        <a
+                            href="{% url delete_url item.pk %}"
+                            class="button button-danger"
+                        >
+                            Delete
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+
+            {% elif type == 'harvest' %}
+
+            <tr>
+
+                <td>
+                    {{ item.crop.crop_name }}
+                </td>
+
+                <td>
+                    {{ item.farm.farm_name }}
+                </td>
+
+                <td>
+                    {{ item.harvest_date }}
+                </td>
+
+                <td>
+                    {{ item.quantity }}
+                </td>
+
+                <td>
+                    {{ item.unit }}
+                </td>
+
+                <td>
+                    {{ item.quality }}
+                </td>
+
+                <td>
+                    {{ item.selling_price }}
+                </td>
+
+                <td>
+
+                    <div class="actions">
+
+                        <a
+                            href="{% url edit_url item.pk %}"
+                            class="button button-warning"
+                        >
+                            Edit
+                        </a>
+
+                        <a
+                            href="{% url delete_url item.pk %}"
+                            class="button button-danger"
+                        >
+                            Delete
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endif %}
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+        <p>
+            No {{ title|lower }} records found.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

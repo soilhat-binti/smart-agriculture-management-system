@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farms - Smart Agriculture</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1>Farm Management</h1>
+
+        <a
+            href="{% url 'farm_create' %}"
+            class="btn btn-success"
+        >
+            + Add Farm
+        </a>
+
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="GET" class="mb-4">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                name="search"
+                value="{{ search }}"
+                class="form-control"
+                placeholder="Search by farm name, location or soil type"
+            >
+
+            <button class="btn btn-primary">
+                Search
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <table class="table table-striped table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Farm Name</th>
+                        <th>Farmer</th>
+                        <th>Location</th>
+                        <th>Size</th>
+                        <th>Soil Type</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for farm in farms %}
+
+                    <tr>
+
+                        <td>
+                            {{ farm.farm_name }}
+                        </td>
+
+                        <td>
+                            {{ farm.farmer.full_name }}
+                        </td>
+
+                        <td>
+                            {{ farm.location }}
+                        </td>
+
+                        <td>
+                            {{ farm.size }}
+                        </td>
+
+                        <td>
+                            {{ farm.soil_type }}
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{% url 'farm_update' farm.id %}"
+                                class="btn btn-sm btn-warning"
+                            >
+                                Edit
+                            </a>
+
+                            <a
+                                href="{% url 'farm_delete' farm.id %}"
+                                class="btn btn-sm btn-danger"
+                            >
+                                Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            class="text-center"
+                        >
+                            No farms found.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

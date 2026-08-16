@@ -1,0 +1,93 @@
+{% extends 'agriculture/base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-number">
+            {{ farmer_count }}
+        </div>
+
+        <div class="stat-title">
+            Farmers
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-number">
+            {{ farm_count }}
+        </div>
+
+        <div class="stat-title">
+            Farms
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-number">
+            {{ crop_count }}
+        </div>
+
+        <div class="stat-title">
+            Crops
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-number">
+            {{ livestock_count }}
+        </div>
+
+        <div class="stat-title">
+            Livestock
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-number">
+            {{ input_count }}
+        </div>
+
+        <div class="stat-title">
+            Agricultural Inputs
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-number">
+            {{ harvest_count }}
+        </div>
+
+        <div class="stat-title">
+            Harvests
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endblock %}
